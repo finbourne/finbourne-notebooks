@@ -1,0 +1,161 @@
+{
+  "scope": "default",
+  "sides": [
+    {
+      "side": "Side1",
+      "security": "Txn:LusidInstrumentId",
+      "currency": "Txn:TradeCurrency",
+      "rate": "Txn:TradeToPortfolioRate",
+      "units": "Txn:Units",
+      "amount": "Txn:TradeAmount",
+      "notionalAmount": "Transaction/default/NotionalAmount",
+      "currentFace": "Txn:CurrentFace"
+    },
+    {
+      "side": "SignedSide1",
+      "security": "Txn:LusidInstrumentId",
+      "currency": "Txn:TradeCurrency",
+      "rate": "Txn:TradeToPortfolioRate",
+      "units": "Txn:Units",
+      "amount": "Txn:TotalConsiderationInTradeCurrency",
+      "notionalAmount": "Transaction/default/NotionalAmount"
+    },
+    {
+      "side": "Side2",
+      "security": "Txn:SettlementCurrency",
+      "currency": "Txn:SettlementCurrency",
+      "rate": "SettledToPortfolioRate",
+      "units": "Txn:TotalConsideration",
+      "amount": "Txn:TotalConsideration",
+      "notionalAmount": "0"
+    },
+    {
+      "side": "CarryNonCapFee",
+      "security": "Txn:LusidInstrumentId",
+      "currency": "Txn:TradeCurrency",
+      "rate": "Txn:TradeToPortfolioRate",
+      "units": "Txn:TotalNonCapitalisedFees",
+      "amount": "Txn:TotalNonCapitalisedFees",
+      "notionalAmount": "0"
+    },
+    {
+      "side": "AccruedInterest",
+      "security": "Txn:LusidInstrumentId",
+      "currency": "Txn:SettlementCurrency",
+      "rate": "SettledToPortfolioRate",
+      "units": "0",
+      "amount": "Txn:BondInterest",
+      "notionalAmount": "0"
+    },
+    {
+      "side": "Future_Asset_Buy",
+      "security": "Txn:LusidInstrumentId",
+      "currency": "Txn:TradeCurrency",
+      "rate": "Txn:TradeToPortfolioRate",
+      "units": "Txn:Units",
+      "amount": "-Txn:GrossConsiderationInTradeCurrency",
+      "notionalAmount": "Transaction/default/NotionalAmount"
+    },
+    {
+      "side": "Future_Asset_Sell",
+      "security": "Txn:LusidInstrumentId",
+      "currency": "Txn:TradeCurrency",
+      "rate": "Txn:TradeToPortfolioRate",
+      "units": "Txn:Units",
+      "amount": "Txn:GrossConsiderationInTradeCurrency",
+      "notionalAmount": "Transaction/default/NotionalAmount"
+    },
+    {
+      "side": "Payable_BrokerCash_Commission_On_Future",
+      "security": "Txn:SettlementCurrency",
+      "currency": "Txn:SettlementCurrency",
+      "rate": "SettledToPortfolioRate",
+      "units": "Transaction/Example/Commission",
+      "amount": "Transaction/Example/Commission",
+      "notionalAmount": "0"
+    },
+    {
+      "side": "PL_Movement_Future_Commission",
+      "security": "Txn:LusidInstrumentId",
+      "currency": "Txn:SettlementCurrency",
+      "rate": "SettledToPortfolioRate",
+      "units": "Transaction/Example/Commission",
+      "amount": "Transaction/Example/Commission",
+      "notionalAmount": "0"
+    },
+    {
+      "side": "Broker_Cash_Real_On_Future",
+      "security": "Txn:SettlementCurrency",
+      "currency": "Txn:SettlementCurrency",
+      "rate": "SettledToPortfolioRate",
+      "units": "Txn:GrossConsideration",
+      "amount": "Txn:GrossConsideration",
+      "notionalAmount": "0"
+    },
+    {
+      "side": "Protection",
+      "security": "Txn:LusidInstrumentId",
+      "currency": "Txn:TradeCurrency",
+      "rate": "Txn:TradeToPortfolioRate",
+      "units": "Txn:Units",
+      "amount": "BaseOnSeparateBondInterest",
+      "notionalAmount": "0"
+    },
+    {
+      "side": "FxExpiry",
+      "security": "Txn:LusidInstrumentId",
+      "currency": "Txn:TradeCurrency",
+      "rate": "Txn:TradeToPortfolioRate",
+      "units": "Txn:Units",
+      "amount": "Txn:TotalConsideration",
+      "notionalAmount": "0"
+    },
+    {
+      "side": "MbsCurrentFaceReduction",
+      "security": "Txn:LusidInstrumentId",
+      "currency": "Txn:TradeCurrency",
+      "rate": "Txn:TradeToPortfolioRate",
+      "units": "0",
+      "amount": "Txn:TotalConsideration",
+      "notionalAmount": "0",
+      "currentFace": "Txn:TotalConsideration"
+    },
+    {
+      "side": "MbsCurrentFaceReductionNoCost",
+      "security": "Txn:LusidInstrumentId",
+      "currency": "Txn:TradeCurrency",
+      "rate": "Txn:TradeToPortfolioRate",
+      "units": "0",
+      "amount": "0",
+      "notionalAmount": "0",
+      "currentFace": "Txn:TotalConsideration"
+    },
+    {
+      "side": "UnitlessSide1",
+      "security": "Txn:LusidInstrumentId",
+      "currency": "Txn:TradeCurrency",
+      "rate": "Txn:TradeToPortfolioRate",
+      "units": "0",
+      "amount": "Txn:TradeAmount",
+      "notionalAmount": "0"
+    },
+    {
+      "side": "UnitlessSide1TotalConsideration",
+      "security": "Txn:LusidInstrumentId",
+      "currency": "Txn:TradeCurrency",
+      "rate": "Txn:TradeToPortfolioRate",
+      "units": "0",
+      "amount": "Txn:TotalConsiderationInTradeCurrency",
+      "notionalAmount": "0"
+    },
+    {
+      "side": "NoCostSide1",
+      "security": "Txn:LusidInstrumentId",
+      "currency": "Txn:TradeCurrency",
+      "rate": "Txn:TradeToPortfolioRate",
+      "units": "Txn:Units",
+      "amount": "0",
+      "notionalAmount": "0"
+    }
+  ]
+}

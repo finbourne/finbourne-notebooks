@@ -1,0 +1,959 @@
+{
+  "scope": "default",
+  "source": "default",
+  "transactionTypeRequests": [
+    {
+      "aliases": [
+        {
+          "type": "DividendIncome",
+          "description": "Cash dividend",
+          "transactionClass": "Dividend",
+          "transactionRoles": "Longer",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "CashAccrual",
+          "side": "Side2",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "ReceivableCashIncome",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "Carry",
+          "side": "Side1",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "Income",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": [
+        {
+          "type": "Txn:TradeToPortfolioRate"
+        },
+        {
+          "type": "Txn:ExchangeRate"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "type": "DividendExpense",
+          "description": "Cash dividend expense",
+          "transactionClass": "Dividend",
+          "transactionRoles": "Shorter",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "CashAccrual",
+          "side": "Side2",
+          "direction": -1,
+          "properties": {},
+          "mappings": [],
+          "name": "PayableCashExpense",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "Carry",
+          "side": "Side1",
+          "direction": -1,
+          "properties": {},
+          "mappings": [],
+          "name": "Expense",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": [
+        {
+          "type": "Txn:TradeToPortfolioRate"
+        },
+        {
+          "type": "Txn:ExchangeRate"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "type": "FundAccumulationIncome",
+          "description": "Transaction type for accumulation event",
+          "transactionClass": "FundAccumulationIncome",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "StockMovement",
+          "side": "UnitlessSide1",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "TradeAssetCostAdjustment",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "Carry",
+          "side": "UnitlessSide1",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "Income",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": [
+        {
+          "type": "Txn:TradeToPortfolioRate"
+        },
+        {
+          "type": "Txn:ExchangeRate"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "type": "DistributionIncome",
+          "description": "Transaction type for capital distribution event",
+          "transactionClass": "DistributionIncome",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "StockMovement",
+          "side": "UnitlessSide1",
+          "direction": -1,
+          "properties": {},
+          "mappings": [],
+          "name": "TradeAssetCostAdjustment",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "CashAccrual",
+          "side": "Side2",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "ReceivableCashDistribution",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": [
+        {
+          "type": "Txn:TradeToPortfolioRate"
+        },
+        {
+          "type": "Txn:ExchangeRate"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "type": "CashReceipt",
+          "description": "Transaction type for capital gain distribution event",
+          "transactionClass": "CashReceipt",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "CashAccrual",
+          "side": "Side2",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "ReceivableCashIncome",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "Carry",
+          "side": "Side1",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "Income",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": [
+        {
+          "type": "Txn:TradeToPortfolioRate"
+        },
+        {
+          "type": "Txn:ExchangeRate"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "type": "ClassActionSettle",
+          "description": "Transaction type for class action event",
+          "transactionClass": "ClassActionSettle",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "CashAccrual",
+          "side": "Side2",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "ReceivableCashIncome",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "Carry",
+          "side": "Side1",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "Income",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": [
+        {
+          "type": "Txn:TradeToPortfolioRate"
+        },
+        {
+          "type": "Txn:ExchangeRate"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "type": "DvopCashIncome",
+          "description": "Transaction type for dividend option event - cash income",
+          "transactionClass": "DvopCashIncome",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        },
+        {
+          "type": "DripCashIncome",
+          "description": "Transaction type for dividend reinvestment event - cash income",
+          "transactionClass": "DripCashIncome",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "CashAccrual",
+          "side": "Side2",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "ReceivableCashIncome",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "Carry",
+          "side": "UnitlessSide1TotalConsideration",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "Income",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": [
+        {
+          "type": "Txn:TradeToPortfolioRate"
+        },
+        {
+          "type": "Txn:ExchangeRate"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "type": "BonusIssueAdditionalUnits",
+          "description": "Transaction type for bonus issue event - additional units",
+          "transactionClass": "BonusIssueAdditionalUnits",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        },
+        {
+          "type": "ConvReceiveUnits",
+          "description": "Transaction type for conversion event - receive units",
+          "transactionClass": "ConvReceiveUnits",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        },
+        {
+          "type": "IntermediateSecurityUnits",
+          "description": "Transaction type for intermediate securities distribution event - add units",
+          "transactionClass": "IntermediateSecurityUnits",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        },
+        {
+          "type": "MergerReceiveUnits",
+          "description": "Transaction type for merger event - receive units",
+          "transactionClass": "MergerReceiveUnits",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        },
+        {
+          "type": "ScripDividendAdditionalUnits",
+          "description": "Transaction type for scrip dividend event - additional units",
+          "transactionClass": "ScripDividendAdditionalUnits",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        },
+        {
+          "type": "SpinOffNewUnits",
+          "description": "Transaction type for spin off event - new units",
+          "transactionClass": "SpinOffNewUnits",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        },
+        {
+          "type": "StockDividendAdditionalUnits",
+          "description": "Transaction type for stock dividend event - additional units",
+          "transactionClass": "StockDividendAdditionalUnits",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        },
+        {
+          "type": "StockSplitAdditionalUnits",
+          "description": "Transaction type for stock split event - additional units",
+          "transactionClass": "StockSplitAdditionalUnits",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        },
+        {
+          "type": "TenderReceiveUnits",
+          "description": "Transaction type for tender event - receive units",
+          "transactionClass": "TenderReceiveUnits",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "StockMovement",
+          "side": "Side1",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "TradeAssetIncrease",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": [
+        {
+          "type": "Txn:TradeToPortfolioRate"
+        },
+        {
+          "type": "Txn:ExchangeRate"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "type": "ConvRemoveExisting",
+          "description": "Transaction type for conversion event - remove existing units",
+          "transactionClass": "ConvRemoveExisting",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        },
+        {
+          "type": "MergerRemoveExisting",
+          "description": "Transaction type for merger event - remove existing units",
+          "transactionClass": "MergerRemoveExisting",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        },
+        {
+          "type": "TenderRemoveExisting",
+          "description": "Transaction type for tender event - remove existing units",
+          "transactionClass": "TenderRemoveExisting",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "StockMovement",
+          "side": "Side1",
+          "direction": -1,
+          "properties": {},
+          "mappings": [],
+          "name": "TradeAssetDecrease",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": [
+        {
+          "type": "Txn:TradeToPortfolioRate"
+        },
+        {
+          "type": "Txn:ExchangeRate"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "type": "ConvAdjustCost",
+          "description": "Transaction type for conversion event - adjust cost",
+          "transactionClass": "ConvAdjustCost",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        },
+        {
+          "type": "MergerAdjustCost",
+          "description": "Transaction type for merger event - adjust cost",
+          "transactionClass": "MergerAdjustCost",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        },
+        {
+          "type": "SpinOffAdjustCost",
+          "description": "Transaction type for spin off event - adjust cost",
+          "transactionClass": "SpinOffAdjustCost",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        },
+        {
+          "type": "TenderAdjustCost",
+          "description": "Transaction type for tender event - adjust cost",
+          "transactionClass": "TenderAdjustCost",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "StockMovement",
+          "side": "UnitlessSide1",
+          "direction": -1,
+          "properties": {},
+          "mappings": [],
+          "name": "TradeAssetCostAdjustment",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": [
+        {
+          "type": "Txn:TradeToPortfolioRate"
+        },
+        {
+          "type": "Txn:ExchangeRate"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "type": "BonusIssueCashOffer",
+          "description": "Transaction type for bonus issue event - cash offer",
+          "transactionClass": "BonusIssueCashOffer",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        },
+        {
+          "type": "ConvReceiveCash",
+          "description": "Transaction type for conversion event - receive cash",
+          "transactionClass": "ConvReceiveCash",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        },
+        {
+          "type": "MergerReceiveCash",
+          "description": "Transaction type for merger event - receive cash",
+          "transactionClass": "MergerReceiveCash",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        },
+        {
+          "type": "TenderReceiveCash",
+          "description": "Transaction type for tender event - receive cash",
+          "transactionClass": "TenderReceiveCash",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "StockMovement",
+          "side": "Side1",
+          "direction": -1,
+          "properties": {},
+          "mappings": [],
+          "name": "TradeAssetDecrease",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "CashReceivable",
+          "side": "Side2",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "ReceivableCashDisposal",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": [
+        {
+          "type": "Txn:TradeToPortfolioRate"
+        },
+        {
+          "type": "Txn:ExchangeRate"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "type": "BonusIssueCashInLieu",
+          "description": "Transaction type for bonus issue event - sell fractional units for cash",
+          "transactionClass": "BonusIssueCashInLieu",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        },
+        {
+          "type": "ConvCashInLieu",
+          "description": "Transaction type for conversion event - sell fractional units for cash",
+          "transactionClass": "ConvCashInLieu",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        },
+        {
+          "type": "IntermediateSecurityCashInLieu",
+          "description": "Transaction type for intermediate securities distribution event - sell fractional units for cash",
+          "transactionClass": "IntermediateSecurityCashInLieu",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        },
+        {
+          "type": "MergerCashInLieu",
+          "description": "Transaction type for merger event - sell fractional units for cash",
+          "transactionClass": "MergerCashInLieu",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        },
+        {
+          "type": "ScripDividendCashInLieu",
+          "description": "Transaction type for scrip dividend event - sell fractional units for cash",
+          "transactionClass": "ScripDividendCashInLieu",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        },
+        {
+          "type": "SpinOffCashInLieu",
+          "description": "Transaction type for spin off event - sell fractional units for cash",
+          "transactionClass": "SpinOffCashInLieu",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        },
+        {
+          "type": "StockDividendCashInLieu",
+          "description": "Transaction type for stock dividend event - sell fractional units for cash",
+          "transactionClass": "StockDividendCashInLieu",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        },
+        {
+          "type": "StockSplitCashInLieu",
+          "description": "Transaction type for stock split event - sell fractional units for cash",
+          "transactionClass": "StockSplitCashInLieu",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        },
+        {
+          "type": "TenderCashInLieu",
+          "description": "Transaction type for tender event - sell fractional units for cash",
+          "transactionClass": "TenderCashInLieu",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "StockMovement",
+          "side": "Side1",
+          "direction": -1,
+          "properties": {},
+          "mappings": [],
+          "name": "TradeAssetDecrease",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "CashReceivable",
+          "side": "Side2",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "ReceivableCashInLieu",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": [
+        {
+          "type": "Txn:TradeToPortfolioRate"
+        },
+        {
+          "type": "Txn:ExchangeRate"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "type": "BonusIssueBuyUp",
+          "description": "Transaction type for bonus issue event - round fractional units up to a full unit and settle price difference in cash",
+          "transactionClass": "BonusIssueBuyUp",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        },
+        {
+          "type": "ConvBuyUp",
+          "description": "Transaction type for conversion event - round fractional units up to a full unit and settle price difference in cash",
+          "transactionClass": "ConvBuyUp",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        },
+        {
+          "type": "IntermediateSecurityBuyUp",
+          "description": "Transaction type for intermediate securities distribution event - round fractional units up to a full unit and settle price difference in cash",
+          "transactionClass": "IntermediateSecurityBuyUp",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        },
+        {
+          "type": "MergerBuyUp",
+          "description": "Transaction type for merger event - round fractional units up to a full unit and settle price difference in cash",
+          "transactionClass": "MergerBuyUp",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        },
+        {
+          "type": "ScripDividendBuyUp",
+          "description": "Transaction type for scrip dividend event - round fractional units up to a full unit and settle price difference in cash",
+          "transactionClass": "ScripDividendBuyUp",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        },
+        {
+          "type": "SpinOffBuyUp",
+          "description": "Transaction type for spin off event - round fractional units up to a full unit and settle price difference in cash",
+          "transactionClass": "SpinOffBuyUp",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        },
+        {
+          "type": "StockDividendBuyUp",
+          "description": "Transaction type for stock dividend event - round fractional units up to a full unit and settle price difference in cash",
+          "transactionClass": "StockDividendBuyUp",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        },
+        {
+          "type": "StockSplitBuyUp",
+          "description": "Transaction type for stock split event - round fractional units up to a full unit and settle price difference in cash",
+          "transactionClass": "StockSplitBuyUp",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        },
+        {
+          "type": "TenderBuyUp",
+          "description": "Transaction type for tender event - round fractional units up to a full unit and settle price difference in cash",
+          "transactionClass": "TenderBuyUp",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "StockMovement",
+          "side": "Side1",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "TradeAssetIncrease",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "CashCommitment",
+          "side": "Side2",
+          "direction": -1,
+          "properties": {},
+          "mappings": [],
+          "name": "PayableCashAcquisition",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": [
+        {
+          "type": "Txn:TradeToPortfolioRate"
+        },
+        {
+          "type": "Txn:ExchangeRate"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "type": "ReverseStockSplitUnitReduction",
+          "description": "Transaction type for reverse stock split event - unit reduction",
+          "transactionClass": "ReverseStockSplitUnitReduction",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "StockMovement",
+          "side": "Side1",
+          "direction": -1,
+          "properties": {},
+          "mappings": [],
+          "name": "TradeAssetDecrease",
+          "movementOptions": [
+            "DirectAdjustment"
+          ],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": [
+        {
+          "type": "Txn:TradeToPortfolioRate"
+        },
+        {
+          "type": "Txn:ExchangeRate"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "type": "ReverseStockSplitCashInLieu",
+          "description": "Transaction type for reverse stock split event - cash for fractional units",
+          "transactionClass": "ReverseStockSplitCashInLieu",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "StockMovement",
+          "side": "UnitlessSide1TotalConsideration",
+          "direction": -1,
+          "properties": {},
+          "mappings": [],
+          "name": "TradeAssetCostAdjustment",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "CashReceivable",
+          "side": "Side2",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "ReceivableCashInLieu",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": [
+        {
+          "type": "Txn:TradeToPortfolioRate"
+        },
+        {
+          "type": "Txn:ExchangeRate"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "type": "ReverseStockSplitBuyUp",
+          "description": "Transaction type for reverse stock split event - round fractional units up to a full unit and settle price difference in cash",
+          "transactionClass": "ReverseStockSplitBuyUp",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "StockMovement",
+          "side": "UnitlessSide1TotalConsideration",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "TradeAssetCostAdjustment",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "CashCommitment",
+          "side": "Side2",
+          "direction": -1,
+          "properties": {},
+          "mappings": [],
+          "name": "PayableCashAcquisition",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": [
+        {
+          "type": "Txn:TradeToPortfolioRate"
+        },
+        {
+          "type": "Txn:ExchangeRate"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "type": "DvopSecurityOption",
+          "description": "Transaction type for dividend option event - security option",
+          "transactionClass": "DvopSecurityOption",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        },
+        {
+          "type": "DripSecurityReinvestment",
+          "description": "Transaction type for dividend reinvestment event - security reinvestment",
+          "transactionClass": "DripSecurityReinvestment",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        },
+        {
+          "type": "ExerciseIntermediateSecurities",
+          "description": "Transaction type for call on intermediate securities event - buy new instrument",
+          "transactionClass": "ExerciseIntermediateSecurities",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "StockMovement",
+          "side": "Side1",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "TradeAssetIncrease",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "CashCommitment",
+          "side": "Side2",
+          "direction": -1,
+          "properties": {},
+          "mappings": [],
+          "name": "PayableCashAcquisition",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": [
+        {
+          "type": "Txn:TradeToPortfolioRate"
+        },
+        {
+          "type": "Txn:ExchangeRate"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "type": "ExpireIntermediateSecurities",
+          "description": "Transaction type for call on intermediate securities event - expire old instrument",
+          "transactionClass": "ExpireIntermediateSecurities",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "StockMovement",
+          "side": "Side1",
+          "direction": -1,
+          "properties": {},
+          "mappings": [],
+          "name": "TradeAssetDecrease",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": [
+        {
+          "type": "Txn:TradeToPortfolioRate"
+        },
+        {
+          "type": "Txn:ExchangeRate"
+        }
+      ]
+    }
+  ]
+}

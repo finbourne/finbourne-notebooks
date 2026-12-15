@@ -1,0 +1,514 @@
+{
+  "scope": "default",
+  "source": "default",
+  "transactionTypeRequests": [
+    {
+      "aliases": [
+        {
+          "type": "FXExpiry",
+          "description": "Reduces cash units to represent an FX Spot or Forward expiry / maturity",
+          "transactionClass": "FXExpiry",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "StockMovement",
+          "side": "FxExpiry",
+          "direction": -1,
+          "properties": {},
+          "mappings": [],
+          "name": "FXExpiry",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": [
+        {
+          "type": "Txn:TradeToPortfolioRate"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "type": "BondCoupon",
+          "description": "Coupon payment",
+          "transactionClass": "BondIncome",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "CashAccrual",
+          "side": "Side2",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "CouponPayment",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "Carry",
+          "side": "Side1",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "Income",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": [
+        {
+          "type": "Txn:TradeToPortfolioRate"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "type": "BondPrincipal",
+          "description": "Bond principal repayment",
+          "transactionClass": "BondPrincipal",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "CashReceivable",
+          "side": "Side2",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "ReceivableCashPrincipal",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "StockMovement",
+          "side": "Side1",
+          "direction": -1,
+          "properties": {},
+          "mappings": [],
+          "name": "PrincipalCost",
+          "movementOptions": [
+            "Virtual"
+          ],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": [
+        {
+          "type": "Txn:TradeToPortfolioRate"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "type": "Maturity",
+          "description": "Maturity",
+          "transactionClass": "Maturity",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "StockMovement",
+          "side": "Side1",
+          "direction": -1,
+          "properties": {},
+          "mappings": [],
+          "name": "PrincipalUnits",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": [
+        {
+          "type": "Txn:TradeToPortfolioRate"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "type": "BondEarlyRedemption",
+          "description": "Early redemption of a bond",
+          "transactionClass": "BondEarlyRedemption",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "CashReceivable",
+          "side": "Side2",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "ReceivableCashPrincipal",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "StockMovement",
+          "side": "Side1",
+          "direction": -1,
+          "properties": {},
+          "mappings": [],
+          "name": "Principal",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": [
+        {
+          "type": "Txn:TradeToPortfolioRate"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "type": "BondEarlyRedemptionAccrued",
+          "description": "Return of accrued interest",
+          "transactionClass": "BondEarlyRedemptionAccrued",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "CashReceivable",
+          "side": "Side2",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "ReceivableCashInterest",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "Carry",
+          "side": "Side1",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "Income",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": [
+        {
+          "type": "Txn:TradeToPortfolioRate"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "type": "CreditPremiumCashFlow",
+          "description": "Credit premium cash flow event",
+          "transactionClass": "CreditDefaultSwapPremium",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "CashCommitment",
+          "side": "Side2",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "PremiumPayment",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "Carry",
+          "side": "SignedSide1",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "PremiumPaymentCarry",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": [
+        {
+          "type": "Txn:TradeToPortfolioRate"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "type": "ProtectionPayoutCashFlow",
+          "description": "Protection payout cash flow",
+          "transactionClass": "CreditDefaultSwapProtectionPayout",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "CashReceivable",
+          "side": "Side2",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "ProtectionPayout",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "Carry",
+          "side": "SignedSide1",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "ProtectionPayoutCarry",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": [
+        {
+          "type": "Txn:TradeToPortfolioRate"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "type": "MbsPrincipal",
+          "description": "MBS Principal payment",
+          "transactionClass": "MbsPrincipal",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "CashReceivable",
+          "side": "Side2",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "ReceivableCashPrincipal",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "StockMovement",
+          "side": "MbsCurrentFaceReduction",
+          "direction": -1,
+          "properties": {},
+          "mappings": [],
+          "name": "Principal",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": [
+        {
+          "type": "Txn:TradeToPortfolioRate"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "type": "MbsPrincipalIO",
+          "description": "MBS Principal payment for Interest-Only strips",
+          "transactionClass": "MbsPrincipalIO",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "StockMovement",
+          "side": "MbsCurrentFaceReductionNoCost",
+          "direction": -1,
+          "properties": {},
+          "mappings": [],
+          "name": "PrincipalUnits",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": [
+        {
+          "type": "Txn:TradeToPortfolioRate"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "type": "MbsPrincipalWriteOff",
+          "description": "MBS Principal write-off",
+          "transactionClass": "MbsPrincipalWriteOff",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "Carry",
+          "side": "MbsCurrentFaceReduction",
+          "direction": -1,
+          "properties": {},
+          "mappings": [],
+          "name": "PrincipalWriteOff",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "StockMovement",
+          "side": "MbsCurrentFaceReduction",
+          "direction": -1,
+          "properties": {},
+          "mappings": [],
+          "name": "Principal",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": [
+        {
+          "type": "Txn:TradeToPortfolioRate"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "type": "FlexibleRepoCashTransfer",
+          "description": "Repo cash transfer",
+          "transactionClass": "FlexibleRepoCashTransfer",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "CashReceivable",
+          "side": "Side2",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "RepoCashTransfer",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "StockMovement",
+          "side": "UnitlessSide1TotalConsideration",
+          "direction": -1,
+          "properties": {},
+          "mappings": [],
+          "name": "RepoCostRelief",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": [
+        {
+          "type": "Txn:TradeToPortfolioRate"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "type": "FlexibleRepoCollateralTransfer",
+          "description": "Repo collateral transfer",
+          "transactionClass": "FlexibleRepoCollateralTransfer",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "StockMovement",
+          "side": "Side1",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "CollateralTransfer",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": [
+        {
+          "type": "Txn:TradeToPortfolioRate"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "type": "FlexibleRepoInterestPayment",
+          "description": "Repo interest payment",
+          "transactionClass": "FlexibleRepoInterestPayment",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "CashAccrual",
+          "side": "Side2",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "RepoInterestPayment",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "Carry",
+          "side": "SignedSide1",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "RepoInterestPaymentCarry",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": [
+        {
+          "type": "Txn:TradeToPortfolioRate"
+        }
+      ]
+    }
+  ]
+}

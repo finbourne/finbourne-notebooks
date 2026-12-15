@@ -1,0 +1,28 @@
+[
+  {
+    "domain": "Transaction",
+    "scope": "Example",
+    "code": "Commission",
+    "displayName": "Commission",
+    "dataTypeId": {
+      "scope": "system",
+      "code": "number"
+    },
+    "propertyDescription": "[Commission]",
+    "lifeTime": "Perpetual",
+    "constraintStyle": "Property"
+  },
+  {
+    "domain": "Transaction",
+    "scope": "Example",
+    "code": "Fees",
+    "displayName": "Fund Fees",
+    "dataTypeId": {
+      "scope": "system",
+      "code": "string"
+    },
+    "propertyDescription": "Fund Fees",
+    "lifeTime": "Perpetual",
+    "constraintStyle": "Property"
+  }
+]

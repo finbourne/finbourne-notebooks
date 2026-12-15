@@ -1,0 +1,3641 @@
+{
+    "deploymentId": "standard_txn_types_default",
+    "resources": [
+        {
+            "resourceType": "DefinitionRef",
+            "resourceId": "notionalamount",
+            "writeControl": null,
+            "value": {
+                "domain": "Transaction",
+                "scope": "default",
+                "code": "NotionalAmount"
+            },
+            "dependencies": []
+        },
+        {
+            "resourceType": "DefinitionRef",
+            "resourceId": "taxlotselectionmethod",
+            "writeControl": null,
+            "value": {
+                "domain": "TransactionConfiguration",
+                "scope": "default",
+                "code": "TaxLotSelectionMethod"
+            },
+            "dependencies": []
+        },
+        {
+            "resourceType": "DefinitionRef",
+            "resourceId": "cashflowtype",
+            "writeControl": null,
+            "value": {
+                "domain": "TransactionConfiguration",
+                "scope": "default",
+                "code": "CashFlowType"
+            },
+            "dependencies": []
+        },
+        {
+            "resourceType": "DefinitionRef",
+            "resourceId": "instrumenteventtype",
+            "writeControl": null,
+            "value": {
+                "domain": "TransactionConfiguration",
+                "scope": "default",
+                "code": "InstrumentEventType"
+            },
+            "dependencies": []
+        },
+        {
+            "resourceType": "DefinitionRef",
+            "resourceId": "allocationmethod",
+            "writeControl": null,
+            "value": {
+                "domain": "TransactionConfiguration",
+                "scope": "default",
+                "code": "AllocationMethod"
+            },
+            "dependencies": []
+        },
+        {
+            "resourceType": "DefinitionRef",
+            "resourceId": "uiclass",
+            "writeControl": null,
+            "value": {
+                "domain": "TransactionConfiguration",
+                "scope": "default",
+                "code": "UIClass"
+            },
+            "dependencies": []
+        },
+        {
+            "resourceType": "DataTypeRef",
+            "resourceId": "default_number",
+            "writeControl": null,
+            "value": {
+                "scope": "system",
+                "code": "number"
+            },
+            "dependencies": []
+        },
+        {
+            "resourceType": "DefinitionResource",
+            "resourceId": "commission",
+            "writeControl": 4,
+            "value": {
+                "domain": "Transaction",
+                "scope": "Example",
+                "code": "Commission",
+                "displayName": "Commission",
+                "dataTypeId": {
+                    "$ref": "default_number"
+                },
+                "propertyDescription": "[Commission]",
+                "lifeTime": "Perpetual",
+                "constraintStyle": "Property"
+            },
+            "dependencies": [
+                "default_number"
+            ]
+        },
+        {
+            "resourceType": "DataTypeRef",
+            "resourceId": "default_string",
+            "writeControl": null,
+            "value": {
+                "scope": "system",
+                "code": "string"
+            },
+            "dependencies": []
+        },
+        {
+            "resourceType": "DefinitionResource",
+            "resourceId": "fees",
+            "writeControl": 4,
+            "value": {
+                "domain": "Transaction",
+                "scope": "Example",
+                "code": "Fees",
+                "displayName": "Fund Fees",
+                "dataTypeId": {
+                    "$ref": "default_string"
+                },
+                "propertyDescription": "Fund Fees",
+                "lifeTime": "Perpetual",
+                "constraintStyle": "Property"
+            },
+            "dependencies": [
+                "default_string"
+            ]
+        },
+        {
+            "resourceType": "SideResource",
+            "resourceId": "side1",
+            "writeControl": 4,
+            "value": {
+                "side": "Side1",
+                "scope": "default",
+                "security": "Txn:LusidInstrumentId",
+                "currency": "Txn:TradeCurrency",
+                "rate": "Txn:TradeToPortfolioRate",
+                "units": "Txn:Units",
+                "amount": "Txn:TradeAmount",
+                "notionalAmount": {
+                    "$ref": "notionalamount"
+                },
+                "currentFace": "Txn:CurrentFace"
+            },
+            "dependencies": [
+                "notionalamount"
+            ]
+        },
+        {
+            "resourceType": "SideResource",
+            "resourceId": "signed_side1",
+            "writeControl": 4,
+            "value": {
+                "side": "SignedSide1",
+                "scope": "default",
+                "security": "Txn:LusidInstrumentId",
+                "currency": "Txn:TradeCurrency",
+                "rate": "Txn:TradeToPortfolioRate",
+                "units": "Txn:Units",
+                "amount": "Txn:TotalConsiderationInTradeCurrency",
+                "notionalAmount": {
+                    "$ref": "notionalamount"
+                }
+            },
+            "dependencies": [
+                "notionalamount"
+            ]
+        },
+        {
+            "resourceType": "SideResource",
+            "resourceId": "side2",
+            "writeControl": 4,
+            "value": {
+                "side": "Side2",
+                "scope": "default",
+                "security": "Txn:SettlementCurrency",
+                "currency": "Txn:SettlementCurrency",
+                "rate": "SettledToPortfolioRate",
+                "units": "Txn:TotalConsideration",
+                "amount": "Txn:TotalConsideration",
+                "notionalAmount": "0"
+            },
+            "dependencies": []
+        },
+        {
+            "resourceType": "SideResource",
+            "resourceId": "carry_non_cap_fee",
+            "writeControl": 4,
+            "value": {
+                "side": "CarryNonCapFee",
+                "scope": "default",
+                "security": "Txn:LusidInstrumentId",
+                "currency": "Txn:TradeCurrency",
+                "rate": "Txn:TradeToPortfolioRate",
+                "units": "Txn:TotalNonCapitalisedFees",
+                "amount": "Txn:TotalNonCapitalisedFees",
+                "notionalAmount": "0"
+            },
+            "dependencies": []
+        },
+        {
+            "resourceType": "SideResource",
+            "resourceId": "AccruedInterest",
+            "writeControl": 4,
+            "value": {
+                "side": "AccruedInterest",
+                "scope": "default",
+                "security": "Txn:LusidInstrumentId",
+                "currency": "Txn:SettlementCurrency",
+                "rate": "SettledToPortfolioRate",
+                "units": "0",
+                "amount": "Txn:BondInterest",
+                "notionalAmount": "0"
+            },
+            "dependencies": []
+        },
+        {
+            "resourceType": "SideResource",
+            "resourceId": "Future_Asset_Buy",
+            "writeControl": 4,
+            "value": {
+                "side": "Future_Asset_Buy",
+                "scope": "default",
+                "security": "Txn:LusidInstrumentId",
+                "currency": "Txn:TradeCurrency",
+                "rate": "Txn:TradeToPortfolioRate",
+                "units": "Txn:Units",
+                "amount": "-Txn:GrossConsiderationInTradeCurrency",
+                "notionalAmount": {
+                    "$ref": "notionalamount"
+                }
+            },
+            "dependencies": [
+                "notionalamount"
+            ]
+        },
+        {
+            "resourceType": "SideResource",
+            "resourceId": "Future_Asset_Sell",
+            "writeControl": 4,
+            "value": {
+                "side": "Future_Asset_Sell",
+                "scope": "default",
+                "security": "Txn:LusidInstrumentId",
+                "currency": "Txn:TradeCurrency",
+                "rate": "Txn:TradeToPortfolioRate",
+                "units": "Txn:Units",
+                "amount": "Txn:GrossConsiderationInTradeCurrency",
+                "notionalAmount": {
+                    "$ref": "notionalamount"
+                }
+            },
+            "dependencies": [
+                "notionalamount"
+            ]
+        },
+        {
+            "resourceType": "SideResource",
+            "resourceId": "Payable_BrokerCash_Commission_On_Future",
+            "writeControl": 4,
+            "value": {
+                "side": "Payable_BrokerCash_Commission_On_Future",
+                "scope": "default",
+                "security": "Txn:SettlementCurrency",
+                "currency": "Txn:SettlementCurrency",
+                "rate": "SettledToPortfolioRate",
+                "units": {
+                    "$ref": "commission"
+                },
+                "amount": {
+                    "$ref": "commission"
+                },
+                "notionalAmount": "0"
+            },
+            "dependencies": [
+                "commission",
+                "commission"
+            ]
+        },
+        {
+            "resourceType": "SideResource",
+            "resourceId": "PL_Movement_Future_Commission",
+            "writeControl": 4,
+            "value": {
+                "side": "PL_Movement_Future_Commission",
+                "scope": "default",
+                "security": "Txn:LusidInstrumentId",
+                "currency": "Txn:SettlementCurrency",
+                "rate": "SettledToPortfolioRate",
+                "units": {
+                    "$ref": "commission"
+                },
+                "amount": {
+                    "$ref": "commission"
+                },
+                "notionalAmount": "0"
+            },
+            "dependencies": [
+                "commission",
+                "commission"
+            ]
+        },
+        {
+            "resourceType": "SideResource",
+            "resourceId": "Broker_Cash_Real_On_Future",
+            "writeControl": 4,
+            "value": {
+                "side": "Broker_Cash_Real_On_Future",
+                "scope": "default",
+                "security": "Txn:SettlementCurrency",
+                "currency": "Txn:SettlementCurrency",
+                "rate": "SettledToPortfolioRate",
+                "units": "Txn:GrossConsideration",
+                "amount": "Txn:GrossConsideration",
+                "notionalAmount": "0"
+            },
+            "dependencies": []
+        },
+        {
+            "resourceType": "SideResource",
+            "resourceId": "Protection",
+            "writeControl": 4,
+            "value": {
+                "side": "Protection",
+                "scope": "default",
+                "security": "Txn:LusidInstrumentId",
+                "currency": "Txn:TradeCurrency",
+                "rate": "Txn:TradeToPortfolioRate",
+                "units": "Txn:Units",
+                "amount": "BaseOnSeparateBondInterest",
+                "notionalAmount": "0"
+            },
+            "dependencies": []
+        },
+        {
+            "resourceType": "SideResource",
+            "resourceId": "FxExpiry",
+            "writeControl": 4,
+            "value": {
+                "side": "FxExpiry",
+                "scope": "default",
+                "security": "Txn:LusidInstrumentId",
+                "currency": "Txn:TradeCurrency",
+                "rate": "Txn:TradeToPortfolioRate",
+                "units": "Txn:Units",
+                "amount": "Txn:TotalConsideration",
+                "notionalAmount": "0"
+            },
+            "dependencies": []
+        },
+        {
+            "resourceType": "SideResource",
+            "resourceId": "MbsCurrentFaceReduction",
+            "writeControl": 4,
+            "value": {
+                "side": "MbsCurrentFaceReduction",
+                "scope": "default",
+                "security": "Txn:LusidInstrumentId",
+                "currency": "Txn:TradeCurrency",
+                "rate": "Txn:TradeToPortfolioRate",
+                "units": "0",
+                "amount": "Txn:TotalConsideration",
+                "notionalAmount": "0",
+                "currentFace": "Txn:TotalConsideration"
+            },
+            "dependencies": []
+        },
+        {
+            "resourceType": "SideResource",
+            "resourceId": "MbsCurrentFaceReductionNoCost",
+            "writeControl": 4,
+            "value": {
+                "side": "MbsCurrentFaceReductionNoCost",
+                "scope": "default",
+                "security": "Txn:LusidInstrumentId",
+                "currency": "Txn:TradeCurrency",
+                "rate": "Txn:TradeToPortfolioRate",
+                "units": "0",
+                "amount": "0",
+                "notionalAmount": "0",
+                "currentFace": "Txn:TotalConsideration"
+            },
+            "dependencies": []
+        },
+        {
+            "resourceType": "SideResource",
+            "resourceId": "unitless_side1",
+            "writeControl": 4,
+            "value": {
+                "side": "UnitlessSide1",
+                "scope": "default",
+                "security": "Txn:LusidInstrumentId",
+                "currency": "Txn:TradeCurrency",
+                "rate": "Txn:TradeToPortfolioRate",
+                "units": "0",
+                "amount": "Txn:TradeAmount",
+                "notionalAmount": "0"
+            },
+            "dependencies": []
+        },
+        {
+            "resourceType": "SideResource",
+            "resourceId": "unitless_side1_total_consideration",
+            "writeControl": 4,
+            "value": {
+                "side": "UnitlessSide1TotalConsideration",
+                "scope": "default",
+                "security": "Txn:LusidInstrumentId",
+                "currency": "Txn:TradeCurrency",
+                "rate": "Txn:TradeToPortfolioRate",
+                "units": "0",
+                "amount": "Txn:TotalConsiderationInTradeCurrency",
+                "notionalAmount": "0"
+            },
+            "dependencies": []
+        },
+        {
+            "resourceType": "SideResource",
+            "resourceId": "no_cost_side1",
+            "writeControl": 4,
+            "value": {
+                "side": "NoCostSide1",
+                "scope": "default",
+                "security": "Txn:LusidInstrumentId",
+                "currency": "Txn:TradeCurrency",
+                "rate": "Txn:TradeToPortfolioRate",
+                "units": "Txn:Units",
+                "amount": "0",
+                "notionalAmount": "0"
+            },
+            "dependencies": []
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "funds_in",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "FundsIn",
+                        "description": "Deposit new funds",
+                        "transactionClass": "Funding",
+                        "transactionRoles": "Longer",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "CashReceivable",
+                        "side": {
+                            "$ref": "side1"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "ReceivableCashSubscription",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "Capital",
+                        "side": {
+                            "$ref": "side1"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "CapitalMovementSubscription",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": [
+                    {
+                        "type": "Txn:TradeToPortfolioRate"
+                    }
+                ]
+            },
+            "dependencies": [
+                "side1"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "funds_out",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "FundsOut",
+                        "description": "Withdraw funds",
+                        "transactionClass": "Funding",
+                        "transactionRoles": "Shorter",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "CashReceivable",
+                        "side": {
+                            "$ref": "side1"
+                        },
+                        "direction": -1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "PayableCashRedemption",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "Capital",
+                        "side": {
+                            "$ref": "side1"
+                        },
+                        "direction": -1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "CapitalMovementRedemption",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": [
+                    {
+                        "type": "Txn:TradeToPortfolioRate"
+                    }
+                ]
+            },
+            "dependencies": [
+                "side1"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "buy",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "Buy",
+                        "description": "Purchase",
+                        "transactionClass": "Trading",
+                        "transactionRoles": "LongLonger",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "StockMovement",
+                        "side": {
+                            "$ref": "side1"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "Purchase",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "CashCommitment",
+                        "side": {
+                            "$ref": "side2"
+                        },
+                        "direction": -1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "PayableCashTrade",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "Carry",
+                        "side": {
+                            "$ref": "carry_non_cap_fee"
+                        },
+                        "direction": -1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "Fees",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "Carry",
+                        "side": {
+                            "$ref": "AccruedInterest"
+                        },
+                        "direction": -1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "InterestPurchased",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": [
+                    {
+                        "type": "Txn:TradeToPortfolioRate"
+                    },
+                    {
+                        "type": "Txn:ExchangeRate"
+                    },
+                    {
+                        "type": "Txn:NotionalAmount"
+                    },
+                    {
+                        "type": "Txn:BondInterest"
+                    },
+                    {
+                        "type": "Txn:GrossConsideration"
+                    },
+                    {
+                        "type": "DeriveTotalConsideration",
+                        "formula": "Txn:GrossConsideration + Txn:TotalFees"
+                    }
+                ]
+            },
+            "dependencies": [
+                "side1",
+                "side2",
+                "carry_non_cap_fee",
+                "AccruedInterest"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "sell",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "Sell",
+                        "description": "Sell",
+                        "transactionClass": "Trading",
+                        "transactionRoles": "LongShorter",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "StockMovement",
+                        "side": {
+                            "$ref": "side1"
+                        },
+                        "direction": -1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "Sale",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "CashCommitment",
+                        "side": {
+                            "$ref": "side2"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "ReceivableCashTrade",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "Carry",
+                        "side": {
+                            "$ref": "carry_non_cap_fee"
+                        },
+                        "direction": -1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "Fees",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "Carry",
+                        "side": {
+                            "$ref": "AccruedInterest"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "InterestSold",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": [
+                    {
+                        "type": "Txn:TradeToPortfolioRate"
+                    },
+                    {
+                        "type": "Txn:ExchangeRate"
+                    },
+                    {
+                        "type": "Txn:NotionalAmount"
+                    },
+                    {
+                        "type": "Txn:BondInterest"
+                    },
+                    {
+                        "type": "Txn:GrossConsideration"
+                    },
+                    {
+                        "type": "DeriveTotalConsideration",
+                        "formula": "Txn:GrossConsideration - Txn:TotalFees"
+                    }
+                ]
+            },
+            "dependencies": [
+                "side1",
+                "side2",
+                "carry_non_cap_fee",
+                "AccruedInterest"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "cover_short",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "CoverShort",
+                        "description": "Cover Short",
+                        "transactionClass": "Trading",
+                        "transactionRoles": "ShortLonger",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "StockMovement",
+                        "side": {
+                            "$ref": "side1"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "CoverShort",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "CashCommitment",
+                        "side": {
+                            "$ref": "side2"
+                        },
+                        "direction": -1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "PayableCashTrade",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "Carry",
+                        "side": {
+                            "$ref": "carry_non_cap_fee"
+                        },
+                        "direction": -1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "Fees",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "Carry",
+                        "side": {
+                            "$ref": "AccruedInterest"
+                        },
+                        "direction": -1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "InterestPurchased",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": [
+                    {
+                        "type": "Txn:TradeToPortfolioRate"
+                    },
+                    {
+                        "type": "Txn:ExchangeRate"
+                    },
+                    {
+                        "type": "Txn:NotionalAmount"
+                    },
+                    {
+                        "type": "Txn:BondInterest"
+                    },
+                    {
+                        "type": "Txn:GrossConsideration"
+                    },
+                    {
+                        "type": "DeriveTotalConsideration",
+                        "formula": "Txn:GrossConsideration + Txn:TotalFees"
+                    }
+                ]
+            },
+            "dependencies": [
+                "side1",
+                "side2",
+                "carry_non_cap_fee",
+                "AccruedInterest"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "sell_short",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "SellShort",
+                        "description": "Sell Short",
+                        "transactionClass": "Trading",
+                        "transactionRoles": "ShortShorter",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "StockMovement",
+                        "side": {
+                            "$ref": "side1"
+                        },
+                        "direction": -1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "ShortSale",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "CashCommitment",
+                        "side": {
+                            "$ref": "side2"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "ReceivableCashTrade",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "Carry",
+                        "side": {
+                            "$ref": "carry_non_cap_fee"
+                        },
+                        "direction": -1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "Fees",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "Carry",
+                        "side": {
+                            "$ref": "AccruedInterest"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "InterestSold",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": [
+                    {
+                        "type": "Txn:TradeToPortfolioRate"
+                    },
+                    {
+                        "type": "Txn:ExchangeRate"
+                    },
+                    {
+                        "type": "Txn:NotionalAmount"
+                    },
+                    {
+                        "type": "Txn:BondInterest"
+                    },
+                    {
+                        "type": "Txn:GrossConsideration"
+                    },
+                    {
+                        "type": "DeriveTotalConsideration",
+                        "formula": "Txn:GrossConsideration - Txn:TotalFees"
+                    }
+                ]
+            },
+            "dependencies": [
+                "side1",
+                "side2",
+                "carry_non_cap_fee",
+                "AccruedInterest"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "buy_future",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "BuyFuture",
+                        "description": "Buy Future",
+                        "transactionClass": "Future",
+                        "transactionRoles": "Longer",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "StockMovement",
+                        "side": {
+                            "$ref": "Future_Asset_Buy"
+                        },
+                        "direction": 1,
+                        "properties": [
+                            {
+                                "propertyKey": {
+                                    "$ref": "taxlotselectionmethod"
+                                },
+                                "labelValue": "FirstInFirstOut"
+                            }
+                        ],
+                        "mappings": [],
+                        "name": "Purchase",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "CashCommitment",
+                        "side": {
+                            "$ref": "Payable_BrokerCash_Commission_On_Future"
+                        },
+                        "direction": -1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "PayableCommission",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "Carry",
+                        "side": {
+                            "$ref": "PL_Movement_Future_Commission"
+                        },
+                        "direction": -1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "Commission",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "CashCommitment",
+                        "side": {
+                            "$ref": "Broker_Cash_Real_On_Future"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "VariationMarginFinal",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": [
+                    {
+                        "type": "Txn:TradeToPortfolioRate"
+                    },
+                    {
+                        "type": "Txn:ExchangeRate"
+                    },
+                    {
+                        "type": "Txn:NotionalAmount"
+                    },
+                    {
+                        "type": "Txn:GrossConsideration"
+                    },
+                    {
+                        "type": "DeriveTotalConsideration",
+                        "formula": "Txn:GrossConsideration - Properties[Transaction/Example/Commission]"
+                    }
+                ]
+            },
+            "dependencies": [
+                "Future_Asset_Buy",
+                "taxlotselectionmethod",
+                "Payable_BrokerCash_Commission_On_Future",
+                "PL_Movement_Future_Commission",
+                "Broker_Cash_Real_On_Future"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "sell_future",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "SellFuture",
+                        "description": "Sell Future",
+                        "transactionClass": "Future",
+                        "transactionRoles": "Shorter",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "StockMovement",
+                        "side": {
+                            "$ref": "Future_Asset_Sell"
+                        },
+                        "direction": -1,
+                        "properties": [
+                            {
+                                "propertyKey": {
+                                    "$ref": "taxlotselectionmethod"
+                                },
+                                "labelValue": "FirstInFirstOut"
+                            }
+                        ],
+                        "mappings": [],
+                        "name": "Sale",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "CashCommitment",
+                        "side": {
+                            "$ref": "Payable_BrokerCash_Commission_On_Future"
+                        },
+                        "direction": -1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "PayableCommission",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "Carry",
+                        "side": {
+                            "$ref": "PL_Movement_Future_Commission"
+                        },
+                        "direction": -1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "Commission",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "CashCommitment",
+                        "side": {
+                            "$ref": "Broker_Cash_Real_On_Future"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "VariationMarginFinal",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": [
+                    {
+                        "type": "Txn:TradeToPortfolioRate"
+                    },
+                    {
+                        "type": "Txn:ExchangeRate"
+                    },
+                    {
+                        "type": "Txn:NotionalAmount"
+                    },
+                    {
+                        "type": "Txn:GrossConsideration"
+                    },
+                    {
+                        "type": "DeriveTotalConsideration",
+                        "formula": "Txn:GrossConsideration - Properties[Transaction/Example/Commission]"
+                    }
+                ]
+            },
+            "dependencies": [
+                "Future_Asset_Sell",
+                "taxlotselectionmethod",
+                "Payable_BrokerCash_Commission_On_Future",
+                "PL_Movement_Future_Commission",
+                "Broker_Cash_Real_On_Future"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "buy_protection",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "BuyProtection",
+                        "description": "Buy Protection",
+                        "transactionClass": "CreditDefaultSwap",
+                        "transactionRoles": "Longer",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "StockMovement",
+                        "side": {
+                            "$ref": "Protection"
+                        },
+                        "direction": 1,
+                        "properties": [
+                            {
+                                "propertyKey": {
+                                    "$ref": "taxlotselectionmethod"
+                                },
+                                "labelValue": "FirstInFirstOut"
+                            }
+                        ],
+                        "mappings": [],
+                        "name": "Purchase",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "CashCommitment",
+                        "side": {
+                            "$ref": "side2"
+                        },
+                        "direction": -1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "PayableCashTrade",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "Carry",
+                        "side": {
+                            "$ref": "AccruedInterest"
+                        },
+                        "direction": -1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "InterestPurchased",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": [
+                    {
+                        "type": "Txn:TradeToPortfolioRate"
+                    },
+                    {
+                        "type": "Txn:ExchangeRate"
+                    },
+                    {
+                        "type": "Txn:NotionalAmount"
+                    },
+                    {
+                        "type": "Txn:BondInterest"
+                    },
+                    {
+                        "type": "Txn:GrossConsideration"
+                    },
+                    {
+                        "type": "DeriveTotalConsideration",
+                        "formula": "Txn:GrossConsideration"
+                    }
+                ]
+            },
+            "dependencies": [
+                "Protection",
+                "taxlotselectionmethod",
+                "side2",
+                "AccruedInterest"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "sell_protection",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "SellProtection",
+                        "description": "Sell Protection",
+                        "transactionClass": "CreditDefaultSwap",
+                        "transactionRoles": "Shorter",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "StockMovement",
+                        "side": {
+                            "$ref": "Protection"
+                        },
+                        "direction": -1,
+                        "properties": [
+                            {
+                                "propertyKey": {
+                                    "$ref": "taxlotselectionmethod"
+                                },
+                                "labelValue": "FirstInFirstOut"
+                            }
+                        ],
+                        "mappings": [],
+                        "name": "Sale",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "CashCommitment",
+                        "side": {
+                            "$ref": "side2"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "ReceivableCashTrade",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "Carry",
+                        "side": {
+                            "$ref": "AccruedInterest"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "InterestSold",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": [
+                    {
+                        "type": "Txn:TradeToPortfolioRate"
+                    },
+                    {
+                        "type": "Txn:ExchangeRate"
+                    },
+                    {
+                        "type": "Txn:NotionalAmount"
+                    },
+                    {
+                        "type": "Txn:BondInterest"
+                    },
+                    {
+                        "type": "Txn:GrossConsideration"
+                    },
+                    {
+                        "type": "DeriveTotalConsideration",
+                        "formula": "Txn:GrossConsideration"
+                    }
+                ]
+            },
+            "dependencies": [
+                "Protection",
+                "taxlotselectionmethod",
+                "side2",
+                "AccruedInterest"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "prime_transfer_in",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "PrimeTransferIn",
+                        "description": "Prime Transfer In",
+                        "transactionClass": "Transfer",
+                        "transactionRoles": "Longer",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "CashReceivable",
+                        "side": {
+                            "$ref": "side1"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "PrimeTransferIn",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": [
+                    {
+                        "type": "Txn:TradeToPortfolioRate"
+                    }
+                ]
+            },
+            "dependencies": [
+                "side1"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "prime_transfer_out",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "PrimeTransferOut",
+                        "description": "Prime Transfer Out",
+                        "transactionClass": "Transfer",
+                        "transactionRoles": "Shorter",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "CashReceivable",
+                        "side": {
+                            "$ref": "side1"
+                        },
+                        "direction": -1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "PrimeTransferOut",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": [
+                    {
+                        "type": "Txn:TradeToPortfolioRate"
+                    }
+                ]
+            },
+            "dependencies": [
+                "side1"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "fx_booking",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "FXBooking",
+                        "description": "Open FX Forward contract using the Instrument model",
+                        "transactionClass": "FXBooking",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "StockMovement",
+                        "side": {
+                            "$ref": "side1"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "FXBooking",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": []
+            },
+            "dependencies": [
+                "side1"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "fx_spot",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "FXSpot",
+                        "description": "Open FX Spot contract",
+                        "transactionClass": "FXSpot",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "CashCommitment",
+                        "side": {
+                            "$ref": "side1"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "FxSpotBuyLeg",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "CashCommitment",
+                        "side": {
+                            "$ref": "side2"
+                        },
+                        "direction": -1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "FxSpotSellLeg",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": []
+            },
+            "dependencies": [
+                "side1",
+                "side2"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "fx_forward",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "FXForward",
+                        "description": "Open FX Forward contract using the Transaction model",
+                        "transactionClass": "FXForward",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "CashFxForward",
+                        "side": {
+                            "$ref": "side1"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "FxForwardBuyLeg",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "CashFxForward",
+                        "side": {
+                            "$ref": "side2"
+                        },
+                        "direction": -1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "FxForwardSellLeg",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": []
+            },
+            "dependencies": [
+                "side1",
+                "side2"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "enter_repo",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "EnterRepo",
+                        "description": "Open a FlexibleRepo contract",
+                        "transactionClass": "EnterRepo",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "StockMovement",
+                        "side": {
+                            "$ref": "no_cost_side1"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "RepoUnits",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "CashReceivable",
+                        "side": {
+                            "$ref": "side2"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "RepoCash",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "StockMovement",
+                        "side": {
+                            "$ref": "unitless_side1_total_consideration"
+                        },
+                        "direction": -1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "RepoCost",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [
+                    {
+                        "propertyKey": {
+                            "$ref": "uiclass"
+                        },
+                        "labelValue": "PMS - Repo"
+                    }
+                ],
+                "calculations": [
+                    {
+                        "type": "Txn:TradeToPortfolioRate"
+                    },
+                    {
+                        "type": "Txn:ExchangeRate"
+                    }
+                ]
+            },
+            "dependencies": [
+                "no_cost_side1",
+                "side2",
+                "unitless_side1_total_consideration",
+                "uiclass"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "dividend_income",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "DividendIncome",
+                        "description": "Cash dividend",
+                        "transactionClass": "Dividend",
+                        "transactionRoles": "Longer",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "CashAccrual",
+                        "side": {
+                            "$ref": "side2"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "ReceivableCashIncome",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "Carry",
+                        "side": {
+                            "$ref": "side1"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "Income",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": [
+                    {
+                        "type": "Txn:TradeToPortfolioRate"
+                    },
+                    {
+                        "type": "Txn:ExchangeRate"
+                    }
+                ]
+            },
+            "dependencies": [
+                "side2",
+                "side1"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "dividend_expense",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "DividendExpense",
+                        "description": "Cash dividend expense",
+                        "transactionClass": "Dividend",
+                        "transactionRoles": "Shorter",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "CashAccrual",
+                        "side": {
+                            "$ref": "side2"
+                        },
+                        "direction": -1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "PayableCashExpense",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "Carry",
+                        "side": {
+                            "$ref": "side1"
+                        },
+                        "direction": -1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "Expense",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": [
+                    {
+                        "type": "Txn:TradeToPortfolioRate"
+                    },
+                    {
+                        "type": "Txn:ExchangeRate"
+                    }
+                ]
+            },
+            "dependencies": [
+                "side2",
+                "side1"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "fund_accumulation_income",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "FundAccumulationIncome",
+                        "description": "Transaction type for accumulation event",
+                        "transactionClass": "FundAccumulationIncome",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "StockMovement",
+                        "side": {
+                            "$ref": "unitless_side1"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "TradeAssetCostAdjustment",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "Carry",
+                        "side": {
+                            "$ref": "unitless_side1"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "Income",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": [
+                    {
+                        "type": "Txn:TradeToPortfolioRate"
+                    },
+                    {
+                        "type": "Txn:ExchangeRate"
+                    }
+                ]
+            },
+            "dependencies": [
+                "unitless_side1"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "distribution_income",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "DistributionIncome",
+                        "description": "Transaction type for capital distribution event",
+                        "transactionClass": "DistributionIncome",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "StockMovement",
+                        "side": {
+                            "$ref": "unitless_side1"
+                        },
+                        "direction": -1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "TradeAssetCostAdjustment",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "CashAccrual",
+                        "side": {
+                            "$ref": "side2"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "ReceivableCashDistribution",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": [
+                    {
+                        "type": "Txn:TradeToPortfolioRate"
+                    },
+                    {
+                        "type": "Txn:ExchangeRate"
+                    }
+                ]
+            },
+            "dependencies": [
+                "unitless_side1",
+                "side2"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "cash_receipt",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "CashReceipt",
+                        "description": "Transaction type for capital gain distribution event",
+                        "transactionClass": "CashReceipt",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "CashAccrual",
+                        "side": {
+                            "$ref": "side2"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "ReceivableCashIncome",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "Carry",
+                        "side": {
+                            "$ref": "side1"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "Income",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": [
+                    {
+                        "type": "Txn:TradeToPortfolioRate"
+                    },
+                    {
+                        "type": "Txn:ExchangeRate"
+                    }
+                ]
+            },
+            "dependencies": [
+                "side2",
+                "side1"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "class_action_settle",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "ClassActionSettle",
+                        "description": "Transaction type for class action event",
+                        "transactionClass": "ClassActionSettle",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "CashAccrual",
+                        "side": {
+                            "$ref": "side2"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "ReceivableCashIncome",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "Carry",
+                        "side": {
+                            "$ref": "side1"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "Income",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": [
+                    {
+                        "type": "Txn:TradeToPortfolioRate"
+                    },
+                    {
+                        "type": "Txn:ExchangeRate"
+                    }
+                ]
+            },
+            "dependencies": [
+                "side2",
+                "side1"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "option_cash_income",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "DvopCashIncome",
+                        "description": "Transaction type for dividend option event - cash income",
+                        "transactionClass": "DvopCashIncome",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    },
+                    {
+                        "type": "DripCashIncome",
+                        "description": "Transaction type for dividend reinvestment event - cash income",
+                        "transactionClass": "DripCashIncome",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "CashAccrual",
+                        "side": {
+                            "$ref": "side2"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "ReceivableCashIncome",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "Carry",
+                        "side": {
+                            "$ref": "unitless_side1_total_consideration"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "Income",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": [
+                    {
+                        "type": "Txn:TradeToPortfolioRate"
+                    },
+                    {
+                        "type": "Txn:ExchangeRate"
+                    }
+                ]
+            },
+            "dependencies": [
+                "side2",
+                "unitless_side1_total_consideration"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "receive_units",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "BonusIssueAdditionalUnits",
+                        "description": "Transaction type for bonus issue event - additional units",
+                        "transactionClass": "BonusIssueAdditionalUnits",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    },
+                    {
+                        "type": "ConvReceiveUnits",
+                        "description": "Transaction type for conversion event - receive units",
+                        "transactionClass": "ConvReceiveUnits",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    },
+                    {
+                        "type": "IntermediateSecurityUnits",
+                        "description": "Transaction type for intermediate securities distribution event - add units",
+                        "transactionClass": "IntermediateSecurityUnits",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    },
+                    {
+                        "type": "MergerReceiveUnits",
+                        "description": "Transaction type for merger event - receive units",
+                        "transactionClass": "MergerReceiveUnits",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    },
+                    {
+                        "type": "ScripDividendAdditionalUnits",
+                        "description": "Transaction type for scrip dividend event - additional units",
+                        "transactionClass": "ScripDividendAdditionalUnits",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    },
+                    {
+                        "type": "SpinOffNewUnits",
+                        "description": "Transaction type for spin off event - new units",
+                        "transactionClass": "SpinOffNewUnits",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    },
+                    {
+                        "type": "StockDividendAdditionalUnits",
+                        "description": "Transaction type for stock dividend event - additional units",
+                        "transactionClass": "StockDividendAdditionalUnits",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    },
+                    {
+                        "type": "StockSplitAdditionalUnits",
+                        "description": "Transaction type for stock split event - additional units",
+                        "transactionClass": "StockSplitAdditionalUnits",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    },
+                    {
+                        "type": "TenderReceiveUnits",
+                        "description": "Transaction type for tender event - receive units",
+                        "transactionClass": "TenderReceiveUnits",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "StockMovement",
+                        "side": {
+                            "$ref": "side1"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "TradeAssetIncrease",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": [
+                    {
+                        "type": "Txn:TradeToPortfolioRate"
+                    },
+                    {
+                        "type": "Txn:ExchangeRate"
+                    }
+                ]
+            },
+            "dependencies": [
+                "side1"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "remove_units",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "ConvRemoveExisting",
+                        "description": "Transaction type for conversion event - remove existing units",
+                        "transactionClass": "ConvRemoveExisting",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    },
+                    {
+                        "type": "MergerRemoveExisting",
+                        "description": "Transaction type for merger event - remove existing units",
+                        "transactionClass": "MergerRemoveExisting",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    },
+                    {
+                        "type": "TenderRemoveExisting",
+                        "description": "Transaction type for tender event - remove existing units",
+                        "transactionClass": "TenderRemoveExisting",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "StockMovement",
+                        "side": {
+                            "$ref": "side1"
+                        },
+                        "direction": -1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "TradeAssetDecrease",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": [
+                    {
+                        "type": "Txn:TradeToPortfolioRate"
+                    },
+                    {
+                        "type": "Txn:ExchangeRate"
+                    }
+                ]
+            },
+            "dependencies": [
+                "side1"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "adjust_cost",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "ConvAdjustCost",
+                        "description": "Transaction type for conversion event - adjust cost",
+                        "transactionClass": "ConvAdjustCost",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    },
+                    {
+                        "type": "MergerAdjustCost",
+                        "description": "Transaction type for merger event - adjust cost",
+                        "transactionClass": "MergerAdjustCost",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    },
+                    {
+                        "type": "SpinOffAdjustCost",
+                        "description": "Transaction type for spin off event - adjust cost",
+                        "transactionClass": "SpinOffAdjustCost",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    },
+                    {
+                        "type": "TenderAdjustCost",
+                        "description": "Transaction type for tender event - adjust cost",
+                        "transactionClass": "TenderAdjustCost",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "StockMovement",
+                        "side": {
+                            "$ref": "unitless_side1"
+                        },
+                        "direction": -1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "TradeAssetCostAdjustment",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": [
+                    {
+                        "type": "Txn:TradeToPortfolioRate"
+                    },
+                    {
+                        "type": "Txn:ExchangeRate"
+                    }
+                ]
+            },
+            "dependencies": [
+                "unitless_side1"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "receive_cash",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "BonusIssueCashOffer",
+                        "description": "Transaction type for bonus issue event - cash offer",
+                        "transactionClass": "BonusIssueCashOffer",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    },
+                    {
+                        "type": "ConvReceiveCash",
+                        "description": "Transaction type for conversion event - receive cash",
+                        "transactionClass": "ConvReceiveCash",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    },
+                    {
+                        "type": "MergerReceiveCash",
+                        "description": "Transaction type for merger event - receive cash",
+                        "transactionClass": "MergerReceiveCash",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    },
+                    {
+                        "type": "TenderReceiveCash",
+                        "description": "Transaction type for tender event - receive cash",
+                        "transactionClass": "TenderReceiveCash",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "StockMovement",
+                        "side": {
+                            "$ref": "side1"
+                        },
+                        "direction": -1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "TradeAssetDecrease",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "CashReceivable",
+                        "side": {
+                            "$ref": "side2"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "ReceivableCashDisposal",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": [
+                    {
+                        "type": "Txn:TradeToPortfolioRate"
+                    },
+                    {
+                        "type": "Txn:ExchangeRate"
+                    }
+                ]
+            },
+            "dependencies": [
+                "side1",
+                "side2"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "cash_in_lieu",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "BonusIssueCashInLieu",
+                        "description": "Transaction type for bonus issue event - sell fractional units for cash",
+                        "transactionClass": "BonusIssueCashInLieu",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    },
+                    {
+                        "type": "ConvCashInLieu",
+                        "description": "Transaction type for conversion event - sell fractional units for cash",
+                        "transactionClass": "ConvCashInLieu",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    },
+                    {
+                        "type": "IntermediateSecurityCashInLieu",
+                        "description": "Transaction type for intermediate securities distribution event - sell fractional units for cash",
+                        "transactionClass": "IntermediateSecurityCashInLieu",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    },
+                    {
+                        "type": "MergerCashInLieu",
+                        "description": "Transaction type for merger event - sell fractional units for cash",
+                        "transactionClass": "MergerCashInLieu",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    },
+                    {
+                        "type": "ScripDividendCashInLieu",
+                        "description": "Transaction type for scrip dividend event - sell fractional units for cash",
+                        "transactionClass": "ScripDividendCashInLieu",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    },
+                    {
+                        "type": "SpinOffCashInLieu",
+                        "description": "Transaction type for spin off event - sell fractional units for cash",
+                        "transactionClass": "SpinOffCashInLieu",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    },
+                    {
+                        "type": "StockDividendCashInLieu",
+                        "description": "Transaction type for stock dividend event - sell fractional units for cash",
+                        "transactionClass": "StockDividendCashInLieu",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    },
+                    {
+                        "type": "StockSplitCashInLieu",
+                        "description": "Transaction type for stock split event - sell fractional units for cash",
+                        "transactionClass": "StockSplitCashInLieu",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    },
+                    {
+                        "type": "TenderCashInLieu",
+                        "description": "Transaction type for tender event - sell fractional units for cash",
+                        "transactionClass": "TenderCashInLieu",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "StockMovement",
+                        "side": {
+                            "$ref": "side1"
+                        },
+                        "direction": -1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "TradeAssetDecrease",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "CashReceivable",
+                        "side": {
+                            "$ref": "side2"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "ReceivableCashInLieu",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": [
+                    {
+                        "type": "Txn:TradeToPortfolioRate"
+                    },
+                    {
+                        "type": "Txn:ExchangeRate"
+                    }
+                ]
+            },
+            "dependencies": [
+                "side1",
+                "side2"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "buy_up",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "BonusIssueBuyUp",
+                        "description": "Transaction type for bonus issue event - round fractional units up to a full unit and settle price difference in cash",
+                        "transactionClass": "BonusIssueBuyUp",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    },
+                    {
+                        "type": "ConvBuyUp",
+                        "description": "Transaction type for conversion event - round fractional units up to a full unit and settle price difference in cash",
+                        "transactionClass": "ConvBuyUp",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    },
+                    {
+                        "type": "IntermediateSecurityBuyUp",
+                        "description": "Transaction type for intermediate securities distribution event - round fractional units up to a full unit and settle price difference in cash",
+                        "transactionClass": "IntermediateSecurityBuyUp",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    },
+                    {
+                        "type": "MergerBuyUp",
+                        "description": "Transaction type for merger event - round fractional units up to a full unit and settle price difference in cash",
+                        "transactionClass": "MergerBuyUp",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    },
+                    {
+                        "type": "ScripDividendBuyUp",
+                        "description": "Transaction type for scrip dividend event - round fractional units up to a full unit and settle price difference in cash",
+                        "transactionClass": "ScripDividendBuyUp",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    },
+                    {
+                        "type": "SpinOffBuyUp",
+                        "description": "Transaction type for spin off event - round fractional units up to a full unit and settle price difference in cash",
+                        "transactionClass": "SpinOffBuyUp",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    },
+                    {
+                        "type": "StockDividendBuyUp",
+                        "description": "Transaction type for stock dividend event - round fractional units up to a full unit and settle price difference in cash",
+                        "transactionClass": "StockDividendBuyUp",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    },
+                    {
+                        "type": "StockSplitBuyUp",
+                        "description": "Transaction type for stock split event - round fractional units up to a full unit and settle price difference in cash",
+                        "transactionClass": "StockSplitBuyUp",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    },
+                    {
+                        "type": "TenderBuyUp",
+                        "description": "Transaction type for tender event - round fractional units up to a full unit and settle price difference in cash",
+                        "transactionClass": "TenderBuyUp",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "StockMovement",
+                        "side": {
+                            "$ref": "side1"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "TradeAssetIncrease",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "CashCommitment",
+                        "side": {
+                            "$ref": "side2"
+                        },
+                        "direction": -1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "PayableCashAcquisition",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": [
+                    {
+                        "type": "Txn:TradeToPortfolioRate"
+                    },
+                    {
+                        "type": "Txn:ExchangeRate"
+                    }
+                ]
+            },
+            "dependencies": [
+                "side1",
+                "side2"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "reverse_split_unit_reduction",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "ReverseStockSplitUnitReduction",
+                        "description": "Transaction type for reverse stock split event - unit reduction",
+                        "transactionClass": "ReverseStockSplitUnitReduction",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "StockMovement",
+                        "side": {
+                            "$ref": "side1"
+                        },
+                        "direction": -1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "TradeAssetDecrease",
+                        "movementOptions": [
+                            "DirectAdjustment"
+                        ],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": [
+                    {
+                        "type": "Txn:TradeToPortfolioRate"
+                    },
+                    {
+                        "type": "Txn:ExchangeRate"
+                    }
+                ]
+            },
+            "dependencies": [
+                "side1"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "reverse_split_cash_in_lieu",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "ReverseStockSplitCashInLieu",
+                        "description": "Transaction type for reverse stock split event - cash for fractional units",
+                        "transactionClass": "ReverseStockSplitCashInLieu",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "StockMovement",
+                        "side": {
+                            "$ref": "unitless_side1_total_consideration"
+                        },
+                        "direction": -1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "TradeAssetCostAdjustment",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "CashReceivable",
+                        "side": {
+                            "$ref": "side2"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "ReceivableCashInLieu",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": [
+                    {
+                        "type": "Txn:TradeToPortfolioRate"
+                    },
+                    {
+                        "type": "Txn:ExchangeRate"
+                    }
+                ]
+            },
+            "dependencies": [
+                "unitless_side1_total_consideration",
+                "side2"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "reverse_split_buy_up",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "ReverseStockSplitBuyUp",
+                        "description": "Transaction type for reverse stock split event - round fractional units up to a full unit and settle price difference in cash",
+                        "transactionClass": "ReverseStockSplitBuyUp",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "StockMovement",
+                        "side": {
+                            "$ref": "unitless_side1_total_consideration"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "TradeAssetCostAdjustment",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "CashCommitment",
+                        "side": {
+                            "$ref": "side2"
+                        },
+                        "direction": -1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "PayableCashAcquisition",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": [
+                    {
+                        "type": "Txn:TradeToPortfolioRate"
+                    },
+                    {
+                        "type": "Txn:ExchangeRate"
+                    }
+                ]
+            },
+            "dependencies": [
+                "unitless_side1_total_consideration",
+                "side2"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "security_take_up",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "DvopSecurityOption",
+                        "description": "Transaction type for dividend option event - security option",
+                        "transactionClass": "DvopSecurityOption",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    },
+                    {
+                        "type": "DripSecurityReinvestment",
+                        "description": "Transaction type for dividend reinvestment event - security reinvestment",
+                        "transactionClass": "DripSecurityReinvestment",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    },
+                    {
+                        "type": "ExerciseIntermediateSecurities",
+                        "description": "Transaction type for call on intermediate securities event - buy new instrument",
+                        "transactionClass": "ExerciseIntermediateSecurities",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "StockMovement",
+                        "side": {
+                            "$ref": "side1"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "TradeAssetIncrease",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "CashCommitment",
+                        "side": {
+                            "$ref": "side2"
+                        },
+                        "direction": -1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "PayableCashAcquisition",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": [
+                    {
+                        "type": "Txn:TradeToPortfolioRate"
+                    },
+                    {
+                        "type": "Txn:ExchangeRate"
+                    }
+                ]
+            },
+            "dependencies": [
+                "side1",
+                "side2"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "expire_intermediate_securities",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "ExpireIntermediateSecurities",
+                        "description": "Transaction type for call on intermediate securities event - expire old instrument",
+                        "transactionClass": "ExpireIntermediateSecurities",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "StockMovement",
+                        "side": {
+                            "$ref": "side1"
+                        },
+                        "direction": -1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "TradeAssetDecrease",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": [
+                    {
+                        "type": "Txn:TradeToPortfolioRate"
+                    },
+                    {
+                        "type": "Txn:ExchangeRate"
+                    }
+                ]
+            },
+            "dependencies": [
+                "side1"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "fx_expiry",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "FXExpiry",
+                        "description": "Reduces cash units to represent an FX Spot or Forward expiry / maturity",
+                        "transactionClass": "FXExpiry",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "StockMovement",
+                        "side": {
+                            "$ref": "FxExpiry"
+                        },
+                        "direction": -1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "FXExpiry",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": [
+                    {
+                        "type": "Txn:TradeToPortfolioRate"
+                    }
+                ]
+            },
+            "dependencies": [
+                "FxExpiry"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "coupon",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "BondCoupon",
+                        "description": "Coupon payment",
+                        "transactionClass": "BondIncome",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "CashAccrual",
+                        "side": {
+                            "$ref": "side2"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "CouponPayment",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "Carry",
+                        "side": {
+                            "$ref": "side1"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "Income",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": [
+                    {
+                        "type": "Txn:TradeToPortfolioRate"
+                    }
+                ]
+            },
+            "dependencies": [
+                "side2",
+                "side1"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "bond_principal",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "BondPrincipal",
+                        "description": "Bond principal repayment",
+                        "transactionClass": "BondPrincipal",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "CashReceivable",
+                        "side": {
+                            "$ref": "side2"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "ReceivableCashPrincipal",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "StockMovement",
+                        "side": {
+                            "$ref": "side1"
+                        },
+                        "direction": -1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "PrincipalCost",
+                        "movementOptions": [
+                            "Virtual"
+                        ],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": [
+                    {
+                        "type": "Txn:TradeToPortfolioRate"
+                    }
+                ]
+            },
+            "dependencies": [
+                "side2",
+                "side1"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "maturity",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "Maturity",
+                        "description": "Maturity",
+                        "transactionClass": "Maturity",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "StockMovement",
+                        "side": {
+                            "$ref": "side1"
+                        },
+                        "direction": -1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "PrincipalUnits",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": [
+                    {
+                        "type": "Txn:TradeToPortfolioRate"
+                    }
+                ]
+            },
+            "dependencies": [
+                "side1"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "early_redemption",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "BondEarlyRedemption",
+                        "description": "Early redemption of a bond",
+                        "transactionClass": "BondEarlyRedemption",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "CashReceivable",
+                        "side": {
+                            "$ref": "side2"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "ReceivableCashPrincipal",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "StockMovement",
+                        "side": {
+                            "$ref": "side1"
+                        },
+                        "direction": -1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "Principal",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": [
+                    {
+                        "type": "Txn:TradeToPortfolioRate"
+                    }
+                ]
+            },
+            "dependencies": [
+                "side2",
+                "side1"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "bond_early_redemption_accrued",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "BondEarlyRedemptionAccrued",
+                        "description": "Return of accrued interest",
+                        "transactionClass": "BondEarlyRedemptionAccrued",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "CashReceivable",
+                        "side": {
+                            "$ref": "side2"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "ReceivableCashInterest",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "Carry",
+                        "side": {
+                            "$ref": "side1"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "Income",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": [
+                    {
+                        "type": "Txn:TradeToPortfolioRate"
+                    }
+                ]
+            },
+            "dependencies": [
+                "side2",
+                "side1"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "credit_premium_cash_flow",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "CreditPremiumCashFlow",
+                        "description": "Credit premium cash flow event",
+                        "transactionClass": "CreditDefaultSwapPremium",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "CashCommitment",
+                        "side": {
+                            "$ref": "side2"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "PremiumPayment",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "Carry",
+                        "side": {
+                            "$ref": "signed_side1"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "PremiumPaymentCarry",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": [
+                    {
+                        "type": "Txn:TradeToPortfolioRate"
+                    }
+                ]
+            },
+            "dependencies": [
+                "side2",
+                "signed_side1"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "protection_payout_cash_flow",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "ProtectionPayoutCashFlow",
+                        "description": "Protection payout cash flow",
+                        "transactionClass": "CreditDefaultSwapProtectionPayout",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "CashReceivable",
+                        "side": {
+                            "$ref": "side2"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "ProtectionPayout",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "Carry",
+                        "side": {
+                            "$ref": "signed_side1"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "ProtectionPayoutCarry",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": [
+                    {
+                        "type": "Txn:TradeToPortfolioRate"
+                    }
+                ]
+            },
+            "dependencies": [
+                "side2",
+                "signed_side1"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "mbs_principal",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "MbsPrincipal",
+                        "description": "MBS Principal payment",
+                        "transactionClass": "MbsPrincipal",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "CashReceivable",
+                        "side": {
+                            "$ref": "side2"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "ReceivableCashPrincipal",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "StockMovement",
+                        "side": {
+                            "$ref": "MbsCurrentFaceReduction"
+                        },
+                        "direction": -1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "Principal",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": [
+                    {
+                        "type": "Txn:TradeToPortfolioRate"
+                    }
+                ]
+            },
+            "dependencies": [
+                "side2",
+                "MbsCurrentFaceReduction"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "mbs_principal_io",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "MbsPrincipalIO",
+                        "description": "MBS Principal payment for Interest-Only strips",
+                        "transactionClass": "MbsPrincipalIO",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "StockMovement",
+                        "side": {
+                            "$ref": "MbsCurrentFaceReductionNoCost"
+                        },
+                        "direction": -1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "PrincipalUnits",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": [
+                    {
+                        "type": "Txn:TradeToPortfolioRate"
+                    }
+                ]
+            },
+            "dependencies": [
+                "MbsCurrentFaceReductionNoCost"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "mbs_principal_write_off",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "MbsPrincipalWriteOff",
+                        "description": "MBS Principal write-off",
+                        "transactionClass": "MbsPrincipalWriteOff",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "Carry",
+                        "side": {
+                            "$ref": "MbsCurrentFaceReduction"
+                        },
+                        "direction": -1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "PrincipalWriteOff",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "StockMovement",
+                        "side": {
+                            "$ref": "MbsCurrentFaceReduction"
+                        },
+                        "direction": -1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "Principal",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": [
+                    {
+                        "type": "Txn:TradeToPortfolioRate"
+                    }
+                ]
+            },
+            "dependencies": [
+                "MbsCurrentFaceReduction"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "flexible_repo_cash_transfer",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "FlexibleRepoCashTransfer",
+                        "description": "Repo cash transfer",
+                        "transactionClass": "FlexibleRepoCashTransfer",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "CashReceivable",
+                        "side": {
+                            "$ref": "side2"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "RepoCashTransfer",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "StockMovement",
+                        "side": {
+                            "$ref": "unitless_side1_total_consideration"
+                        },
+                        "direction": -1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "RepoCostRelief",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": [
+                    {
+                        "type": "Txn:TradeToPortfolioRate"
+                    }
+                ]
+            },
+            "dependencies": [
+                "side2",
+                "unitless_side1_total_consideration"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "flexible_repo_collateral_transfer",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "FlexibleRepoCollateralTransfer",
+                        "description": "Repo collateral transfer",
+                        "transactionClass": "FlexibleRepoCollateralTransfer",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "StockMovement",
+                        "side": {
+                            "$ref": "side1"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "CollateralTransfer",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": [
+                    {
+                        "type": "Txn:TradeToPortfolioRate"
+                    }
+                ]
+            },
+            "dependencies": [
+                "side1"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "flexible_repo_interest_payment",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "FlexibleRepoInterestPayment",
+                        "description": "Repo interest payment",
+                        "transactionClass": "FlexibleRepoInterestPayment",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "CashAccrual",
+                        "side": {
+                            "$ref": "side2"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "RepoInterestPayment",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "Carry",
+                        "side": {
+                            "$ref": "signed_side1"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "RepoInterestPaymentCarry",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": [
+                    {
+                        "type": "Txn:TradeToPortfolioRate"
+                    }
+                ]
+            },
+            "dependencies": [
+                "side2",
+                "signed_side1"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "fee_accrual",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "FeeAccrual",
+                        "description": "Fund fee accrual",
+                        "transactionClass": "FeeAccrual",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "CashAccrual",
+                        "side": {
+                            "$ref": "side1"
+                        },
+                        "direction": -1,
+                        "properties": [],
+                        "mappings": [
+                            {
+                                "propertyKey": {
+                                    "$ref": "fees"
+                                },
+                                "setTo": "Fees"
+                            }
+                        ],
+                        "name": "PayableCashFeeAccrual",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "Fee",
+                        "side": {
+                            "$ref": "side1"
+                        },
+                        "direction": -1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "FeeAccrual",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": [
+                    {
+                        "type": "Txn:TradeToPortfolioRate"
+                    }
+                ]
+            },
+            "dependencies": [
+                "side1",
+                "fees"
+            ]
+        },
+        {
+            "resourceType": "TransactionTypeResource",
+            "resourceId": "fee_payment",
+            "writeControl": 4,
+            "value": {
+                "scope": "default",
+                "source": "default",
+                "aliases": [
+                    {
+                        "type": "FeePayment",
+                        "description": "Fund fee payment",
+                        "transactionClass": "FeePayment",
+                        "transactionRoles": "AllRoles",
+                        "isDefault": false
+                    }
+                ],
+                "movements": [
+                    {
+                        "movementTypes": "CashCommitment",
+                        "side": {
+                            "$ref": "side1"
+                        },
+                        "direction": -1,
+                        "properties": [],
+                        "mappings": [],
+                        "name": "PayableCashFee",
+                        "movementOptions": [],
+                        "condition": ""
+                    },
+                    {
+                        "movementTypes": "CashAccrual",
+                        "side": {
+                            "$ref": "side1"
+                        },
+                        "direction": 1,
+                        "properties": [],
+                        "mappings": [
+                            {
+                                "propertyKey": {
+                                    "$ref": "fees"
+                                },
+                                "setTo": "Fees"
+                            }
+                        ],
+                        "name": "FeeAccrualReversal",
+                        "movementOptions": [],
+                        "condition": ""
+                    }
+                ],
+                "properties": [],
+                "calculations": [
+                    {
+                        "type": "Txn:TradeToPortfolioRate"
+                    }
+                ]
+            },
+            "dependencies": [
+                "side1",
+                "fees"
+            ]
+        }
+    ]
+}

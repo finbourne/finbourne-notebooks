@@ -1,0 +1,94 @@
+{
+  "scope": "default",
+  "source": "default",
+  "transactionTypeRequests": [
+    {
+      "aliases": [
+        {
+          "type": "FeeAccrual",
+          "description": "Fund fee accrual",
+          "transactionClass": "FeeAccrual",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "CashAccrual",
+          "side": "Side1",
+          "direction": -1,
+          "properties": {},
+          "mappings": [
+            {
+              "propertyKey": "Transaction/Example/Fees",
+              "setTo": "Fees"
+            }
+          ],
+          "name": "PayableCashFeeAccrual",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "Fee",
+          "side": "Side1",
+          "direction": -1,
+          "properties": {},
+          "mappings": [],
+          "name": "FeeAccrual",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": [
+        {
+          "type": "Txn:TradeToPortfolioRate"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "type": "FeePayment",
+          "description": "Fund fee payment",
+          "transactionClass": "FeePayment",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "CashCommitment",
+          "side": "Side1",
+          "direction": -1,
+          "properties": {},
+          "mappings": [],
+          "name": "PayableCashFee",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "CashAccrual",
+          "side": "Side1",
+          "direction": 1,
+          "properties": {},
+          "mappings": [
+            {
+              "propertyKey": "Transaction/Example/Fees",
+              "setTo": "Fees"
+            }
+          ],
+          "name": "FeeAccrualReversal",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": [
+        {
+          "type": "Txn:TradeToPortfolioRate"
+        }
+      ]
+    }
+  ]
+}

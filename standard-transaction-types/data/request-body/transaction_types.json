@@ -1,0 +1,898 @@
+{
+  "scope": "default",
+  "source": "default",
+  "transactionTypeRequests": [
+    {
+      "aliases": [
+        {
+          "type": "FundsIn",
+          "description": "Deposit new funds",
+          "transactionClass": "Funding",
+          "transactionRoles": "Longer",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "CashReceivable",
+          "side": "Side1",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "ReceivableCashSubscription",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "Capital",
+          "side": "Side1",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "CapitalMovementSubscription",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": [
+        {
+          "type": "Txn:TradeToPortfolioRate"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "type": "FundsOut",
+          "description": "Withdraw funds",
+          "transactionClass": "Funding",
+          "transactionRoles": "Shorter",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "CashReceivable",
+          "side": "Side1",
+          "direction": -1,
+          "properties": {},
+          "mappings": [],
+          "name": "PayableCashRedemption",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "Capital",
+          "side": "Side1",
+          "direction": -1,
+          "properties": {},
+          "mappings": [],
+          "name": "CapitalMovementRedemption",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": [
+        {
+          "type": "Txn:TradeToPortfolioRate"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "type": "Buy",
+          "description": "Purchase",
+          "transactionClass": "Trading",
+          "transactionRoles": "LongLonger",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "StockMovement",
+          "side": "Side1",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "Purchase",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "CashCommitment",
+          "side": "Side2",
+          "direction": -1,
+          "properties": {},
+          "mappings": [],
+          "name": "PayableCashTrade",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "Carry",
+          "side": "CarryNonCapFee",
+          "direction": -1,
+          "properties": {},
+          "mappings": [],
+          "name": "Fees",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "Carry",
+          "side": "AccruedInterest",
+          "direction": -1,
+          "properties": {},
+          "mappings": [],
+          "name": "InterestPurchased",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": [
+        {
+          "type": "Txn:TradeToPortfolioRate"
+        },
+        {
+          "type": "Txn:ExchangeRate"
+        },
+        {
+          "type": "Txn:NotionalAmount"
+        },
+        {
+          "type": "Txn:BondInterest"
+        },
+        {
+          "type": "Txn:GrossConsideration"
+        },
+        {
+          "type": "DeriveTotalConsideration",
+          "formula": "Txn:GrossConsideration + Txn:TotalFees"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "type": "Sell",
+          "description": "Sell",
+          "transactionClass": "Trading",
+          "transactionRoles": "LongShorter",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "StockMovement",
+          "side": "Side1",
+          "direction": -1,
+          "properties": {},
+          "mappings": [],
+          "name": "Sale",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "CashCommitment",
+          "side": "Side2",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "ReceivableCashTrade",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "Carry",
+          "side": "CarryNonCapFee",
+          "direction": -1,
+          "properties": {},
+          "mappings": [],
+          "name": "Fees",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "Carry",
+          "side": "AccruedInterest",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "InterestSold",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": [
+        {
+          "type": "Txn:TradeToPortfolioRate"
+        },
+        {
+          "type": "Txn:ExchangeRate"
+        },
+        {
+          "type": "Txn:NotionalAmount"
+        },
+        {
+          "type": "Txn:BondInterest"
+        },
+        {
+          "type": "Txn:GrossConsideration"
+        },
+        {
+          "type": "DeriveTotalConsideration",
+          "formula": "Txn:GrossConsideration - Txn:TotalFees"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "type": "CoverShort",
+          "description": "Cover Short",
+          "transactionClass": "Trading",
+          "transactionRoles": "ShortLonger",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "StockMovement",
+          "side": "Side1",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "CoverShort",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "CashCommitment",
+          "side": "Side2",
+          "direction": -1,
+          "properties": {},
+          "mappings": [],
+          "name": "PayableCashTrade",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "Carry",
+          "side": "CarryNonCapFee",
+          "direction": -1,
+          "properties": {},
+          "mappings": [],
+          "name": "Fees",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "Carry",
+          "side": "AccruedInterest",
+          "direction": -1,
+          "properties": {},
+          "mappings": [],
+          "name": "InterestPurchased",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": [
+        {
+          "type": "Txn:TradeToPortfolioRate"
+        },
+        {
+          "type": "Txn:ExchangeRate"
+        },
+        {
+          "type": "Txn:NotionalAmount"
+        },
+        {
+          "type": "Txn:BondInterest"
+        },
+        {
+          "type": "Txn:GrossConsideration"
+        },
+        {
+          "type": "DeriveTotalConsideration",
+          "formula": "Txn:GrossConsideration + Txn:TotalFees"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "type": "SellShort",
+          "description": "Sell Short",
+          "transactionClass": "Trading",
+          "transactionRoles": "ShortShorter",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "StockMovement",
+          "side": "Side1",
+          "direction": -1,
+          "properties": {},
+          "mappings": [],
+          "name": "ShortSale",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "CashCommitment",
+          "side": "Side2",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "ReceivableCashTrade",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "Carry",
+          "side": "CarryNonCapFee",
+          "direction": -1,
+          "properties": {},
+          "mappings": [],
+          "name": "Fees",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "Carry",
+          "side": "AccruedInterest",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "InterestSold",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": [
+        {
+          "type": "Txn:TradeToPortfolioRate"
+        },
+        {
+          "type": "Txn:ExchangeRate"
+        },
+        {
+          "type": "Txn:NotionalAmount"
+        },
+        {
+          "type": "Txn:BondInterest"
+        },
+        {
+          "type": "Txn:GrossConsideration"
+        },
+        {
+          "type": "DeriveTotalConsideration",
+          "formula": "Txn:GrossConsideration - Txn:TotalFees"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "type": "BuyFuture",
+          "description": "Buy Future",
+          "transactionClass": "Future",
+          "transactionRoles": "Longer",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "StockMovement",
+          "side": "Future_Asset_Buy",
+          "direction": 1,
+          "properties": {
+            "TransactionConfiguration/default/TaxLotSelectionMethod": {
+              "key": "TransactionConfiguration/default/TaxLotSelectionMethod",
+              "value": {
+                "labelValue": "FirstInFirstOut"
+              }
+            }
+          },
+          "mappings": [],
+          "name": "Purchase",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "CashCommitment",
+          "side": "Payable_BrokerCash_Commission_On_Future",
+          "direction": -1,
+          "properties": {},
+          "mappings": [],
+          "name": "PayableCommission",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "Carry",
+          "side": "PL_Movement_Future_Commission",
+          "direction": -1,
+          "properties": {},
+          "mappings": [],
+          "name": "Commission",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "CashCommitment",
+          "side": "Broker_Cash_Real_On_Future",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "VariationMarginFinal",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": [
+        {
+          "type": "Txn:TradeToPortfolioRate"
+        },
+        {
+          "type": "Txn:ExchangeRate"
+        },
+        {
+          "type": "Txn:NotionalAmount"
+        },
+        {
+          "type": "Txn:GrossConsideration"
+        },
+        {
+          "type": "DeriveTotalConsideration",
+          "formula": "Txn:GrossConsideration - Properties[Transaction/Example/Commission]"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "type": "SellFuture",
+          "description": "Sell Future",
+          "transactionClass": "Future",
+          "transactionRoles": "Shorter",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "StockMovement",
+          "side": "Future_Asset_Sell",
+          "direction": -1,
+          "properties": {
+            "TransactionConfiguration/default/TaxLotSelectionMethod": {
+              "key": "TransactionConfiguration/default/TaxLotSelectionMethod",
+              "value": {
+                "labelValue": "FirstInFirstOut"
+              }
+            }
+          },
+          "mappings": [],
+          "name": "Sale",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "CashCommitment",
+          "side": "Payable_BrokerCash_Commission_On_Future",
+          "direction": -1,
+          "properties": {},
+          "mappings": [],
+          "name": "PayableCommission",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "Carry",
+          "side": "PL_Movement_Future_Commission",
+          "direction": -1,
+          "properties": {},
+          "mappings": [],
+          "name": "Commission",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "CashCommitment",
+          "side": "Broker_Cash_Real_On_Future",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "VariationMarginFinal",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": [
+        {
+          "type": "Txn:TradeToPortfolioRate"
+        },
+        {
+          "type": "Txn:ExchangeRate"
+        },
+        {
+          "type": "Txn:NotionalAmount"
+        },
+        {
+          "type": "Txn:GrossConsideration"
+        },
+        {
+          "type": "DeriveTotalConsideration",
+          "formula": "Txn:GrossConsideration - Properties[Transaction/Example/Commission]"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "type": "BuyProtection",
+          "description": "Buy Protection",
+          "transactionClass": "CreditDefaultSwap",
+          "transactionRoles": "Longer",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "StockMovement",
+          "side": "Protection",
+          "direction": 1,
+          "properties": {
+            "TransactionConfiguration/default/TaxLotSelectionMethod": {
+              "key": "TransactionConfiguration/default/TaxLotSelectionMethod",
+              "value": {
+                "labelValue": "FirstInFirstOut"
+              }
+            }
+          },
+          "mappings": [],
+          "name": "Purchase",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "CashCommitment",
+          "side": "Side2",
+          "direction": -1,
+          "properties": {},
+          "mappings": [],
+          "name": "PayableCashTrade",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "Carry",
+          "side": "AccruedInterest",
+          "direction": -1,
+          "properties": {},
+          "mappings": [],
+          "name": "InterestPurchased",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": [
+        {
+          "type": "Txn:TradeToPortfolioRate"
+        },
+        {
+          "type": "Txn:ExchangeRate"
+        },
+        {
+          "type": "Txn:NotionalAmount"
+        },
+        {
+          "type": "Txn:BondInterest"
+        },
+        {
+          "type": "Txn:GrossConsideration"
+        },
+        {
+          "type": "DeriveTotalConsideration",
+          "formula": "Txn:GrossConsideration"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "type": "SellProtection",
+          "description": "Sell Protection",
+          "transactionClass": "CreditDefaultSwap",
+          "transactionRoles": "Shorter",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "StockMovement",
+          "side": "Protection",
+          "direction": -1,
+          "properties": {
+            "TransactionConfiguration/default/TaxLotSelectionMethod": {
+              "key": "TransactionConfiguration/default/TaxLotSelectionMethod",
+              "value": {
+                "labelValue": "FirstInFirstOut"
+              }
+            }
+          },
+          "mappings": [],
+          "name": "Sale",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "CashCommitment",
+          "side": "Side2",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "ReceivableCashTrade",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "Carry",
+          "side": "AccruedInterest",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "InterestSold",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": [
+        {
+          "type": "Txn:TradeToPortfolioRate"
+        },
+        {
+          "type": "Txn:ExchangeRate"
+        },
+        {
+          "type": "Txn:NotionalAmount"
+        },
+        {
+          "type": "Txn:BondInterest"
+        },
+        {
+          "type": "Txn:GrossConsideration"
+        },
+        {
+          "type": "DeriveTotalConsideration",
+          "formula": "Txn:GrossConsideration"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "type": "PrimeTransferIn",
+          "description": "Prime Transfer In",
+          "transactionClass": "Transfer",
+          "transactionRoles": "Longer",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "CashReceivable",
+          "side": "Side1",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "PrimeTransferIn",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": [
+        {
+          "type": "Txn:TradeToPortfolioRate"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "type": "PrimeTransferOut",
+          "description": "Prime Transfer Out",
+          "transactionClass": "Transfer",
+          "transactionRoles": "Shorter",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "CashReceivable",
+          "side": "Side1",
+          "direction": -1,
+          "properties": {},
+          "mappings": [],
+          "name": "PrimeTransferOut",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": [
+        {
+          "type": "Txn:TradeToPortfolioRate"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        {
+          "type": "FXBooking",
+          "description": "Open FX Forward contract using the Instrument model",
+          "transactionClass": "FXBooking",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "StockMovement",
+          "side": "Side1",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "FXBooking",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": []
+    },
+    {
+      "aliases": [
+        {
+          "type": "FXSpot",
+          "description": "Open FX Spot contract",
+          "transactionClass": "FXSpot",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "CashCommitment",
+          "side": "Side1",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "FxSpotBuyLeg",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "CashCommitment",
+          "side": "Side2",
+          "direction": -1,
+          "properties": {},
+          "mappings": [],
+          "name": "FxSpotSellLeg",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": []
+    },
+    {
+      "aliases": [
+        {
+          "type": "FXForward",
+          "description": "Open FX Forward contract using the Transaction model",
+          "transactionClass": "FXForward",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "CashFxForward",
+          "side": "Side1",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "FxForwardBuyLeg",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "CashFxForward",
+          "side": "Side2",
+          "direction": -1,
+          "properties": {},
+          "mappings": [],
+          "name": "FxForwardSellLeg",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {},
+      "calculations": []
+    },
+    {
+      "aliases": [
+        {
+          "type": "EnterRepo",
+          "description": "Open a FlexibleRepo contract",
+          "transactionClass": "EnterRepo",
+          "transactionRoles": "AllRoles",
+          "isDefault": false
+        }
+      ],
+      "movements": [
+        {
+          "movementTypes": "StockMovement",
+          "side": "NoCostSide1",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "RepoUnits",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "CashReceivable",
+          "side": "Side2",
+          "direction": 1,
+          "properties": {},
+          "mappings": [],
+          "name": "RepoCash",
+          "movementOptions": [],
+          "condition": ""
+        },
+        {
+          "movementTypes": "StockMovement",
+          "side": "UnitlessSide1TotalConsideration",
+          "direction": -1,
+          "properties": {},
+          "mappings": [],
+          "name": "RepoCost",
+          "movementOptions": [],
+          "condition": ""
+        }
+      ],
+      "properties": {
+        "TransactionConfiguration/default/UIClass": {
+          "key": "TransactionConfiguration/default/UIClass",
+          "value": {
+            "labelValue": "PMS - Repo"
+          }
+        }
+      },
+      "calculations": [
+        {
+          "type": "Txn:TradeToPortfolioRate"
+        },
+        {
+          "type": "Txn:ExchangeRate"
+        }
+      ]
+    }
+  ]
+}
